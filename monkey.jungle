@@ -251,6 +251,9 @@ fenix9pro51mm.excludeAnnotations = gfx_no_aod
 venu.sourcePath = $(srcBase);src-venu-390x390;src-gfx-shim
 venu.resourcePath = $(base.resourcePath);resources-venu
 venu.excludeAnnotations = gfx_shim_no_aod
+d2air.sourcePath = $(venu.sourcePath)
+d2air.resourcePath = $(venu.resourcePath)
+d2air.excludeAnnotations = $(venu.excludeAnnotations)
 
 instinctcrossoveramoled.sourcePath = $(epix2pro42mm.sourcePath)
 instinctcrossoveramoled.resourcePath = $(venu.resourcePath);resources-instinctcrossoveramoled-390x390

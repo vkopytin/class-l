@@ -5,9 +5,9 @@ using Toybox.WatchUi;
 typedef DrawHandOptions as { :transform as Gfx.AffineTransform };
 
 module lib {
-    const hourRectangles = WatchUi.loadResource(Rez.JsonData.hourHandRectangles);
-    const minuteRectangles = WatchUi.loadResource(Rez.JsonData.minuteHandRectangles);
-    const secondsRectangles = WatchUi.loadResource(Rez.JsonData.secondsHandRectangles);
+    const hourPolygons = WatchUi.loadResource(Rez.JsonData.hourHandPolygons);
+    const minutePolygons = WatchUi.loadResource(Rez.JsonData.minuteHandPolygons);
+    const secondsPolygons = WatchUi.loadResource(Rez.JsonData.secondsHandPolygons);
     const backgroundPieces = [
         [Rez.Drawables.background0, 0, 0], [Rez.Drawables.background1, 98, 0], [Rez.Drawables.background2, 195, 0],
         [Rez.Drawables.background3, 293, 0], [Rez.Drawables.background4, 0, 98], [Rez.Drawables.background5, 98, 98],
@@ -63,20 +63,29 @@ module lib {
 
     function initialize() {}
 
-    function drawHand(dc as Graphics.Dc, options as DrawHandOptions, rectangles) as Void {
-        for (var i = 0; i < rectangles.size(); i++) {
-            dc.setColor(rectangles[i][0], Graphics.COLOR_TRANSPARENT);
-            dc.fillPolygon(options[:transform].transformPoints(rectangles[i][1]));
+    function drawHand(dc as Graphics.Dc, options as DrawHandOptions, polygons) as Void {
+        // Overlapping vector layers avoid seams between antialiased shapes.
+        // Enable smoothing here: hours/minutes use the buffer,
+        // while seconds are drawn directly to the display.
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        for (var i = 0; i < polygons.size(); i++) {
+            dc.setColor(polygons[i][0], Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon(options[:transform].transformPoints(polygons[i][1]));
+        }
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(false);
         }
     }
     function drawHourHand(dc as Graphics.Dc, options as DrawHandOptions) as Void {
-        self.drawHand(dc, options, self.hourRectangles);
+        self.drawHand(dc, options, self.hourPolygons);
     }
     function drawMinuteHand(dc as Graphics.Dc, options as DrawHandOptions) as Void {
-        self.drawHand(dc, options, self.minuteRectangles);
+        self.drawHand(dc, options, self.minutePolygons);
     }
     function drawSecondsHand(dc as Graphics.Dc, options as DrawHandOptions) as Void {
-        self.drawHand(dc, options, self.secondsRectangles);
+        self.drawHand(dc, options, self.secondsPolygons);
     }
     // Venu needs an opaque background for anti-aliased text.
     function setBackgroundColor(dc as Graphics.Dc) as Void {

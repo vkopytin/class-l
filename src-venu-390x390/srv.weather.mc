@@ -1,5 +1,4 @@
 using Toybox.Weather;
-using Toybox.Time;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
@@ -43,33 +42,7 @@ module srv {
                 lib.drawWeatherTile(dc, x, y - 1, [9, 21]);
                 return false;
             }
-            var sunset, sunrise;
-            var currentConditions = self.weather;
-
             if (self.cond != null and self.cond instanceof Number) {
-                var clockTime = System.getClockTime().hour;
-
-                var position = currentConditions.observationLocationPosition;
-                var today = currentConditions.observationTime;
-
-                if (position != null and today != null) {
-                    if (Weather.getSunset(position, today) != null) {
-                        sunset = Time.Gregorian.info(Weather.getSunset(position, today), Time.FORMAT_SHORT);
-                        sunset = sunset.hour;
-                    } else {
-                        sunset = 18;
-                    }
-                    if (Weather.getSunrise(position, today) != null) {
-                        sunrise = Time.Gregorian.info(Weather.getSunrise(position, today), Time.FORMAT_SHORT);
-                        sunrise = sunrise.hour;
-                    } else {
-                        sunrise = 6;
-                    }
-                } else {
-                    sunset = 18;
-                    sunrise = 6;
-                }
-
                 // weather icon test
                 // cond = Weather.CONDITION_UNKNOWN;
                 var tileCoordinates = [9, 22];
