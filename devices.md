@@ -2,7 +2,7 @@
 
 ### Round screens
 
-Hardware specifications come from the bundled SDK 9.2.0 [Device Reference](~/AppData/Roaming/Garmin/ConnectIQ/Sdks/connectiq-sdk-win-9.2.0-2026-06-09-92a1605b2/doc/docs/Device_Reference/Overview.html).
+Hardware specifications come from the bundled SDK 9.3.1 [Device Reference](~/AppData/Roaming/Garmin/ConnectIQ/Sdks/connectiq-sdk-win-9.3.1-2026-12-07-7ab200325/doc/docs/Device_Reference/Overview.html).
 
 - **Enabled** means listed in `manifest.xml`; **Base Impl** is the renderer selected by the recursively resolved device `sourcePath` in `monkey.jungle`. Devices without an explicit source/resource mapping show `—`. A mapping alone does not establish compatibility.
 - **Low mem** identifies a selected renderer that uses custom affine transforms and legacy buffered bitmaps, not a hardware RAM threshold. Unmapped devices show `—`.
@@ -87,20 +87,24 @@ Hardware specifications come from the bundled SDK 9.2.0 [Device Reference](~/App
 | [x]     | approachs7042mm         | —                       | 390x390 | —       | [x]  | —   | [x]       |
 | [ ]     | d2air                   | —                       | 390x390 | —       | [x]  | 3.2 | [x]       |
 | [x]     | venu                    | venu                    | 390x390 | [x]     | [x]  | 3.3 | [x]       |
-| [ ]     | descentg2               | instinctcrossoveramoled | 390x390 | —       | [x]  | —   | [x]       |
+| [ ]     | descentg2               | instinctcrossoveramoled | 390x390 | —       | [x]  | 5.1 | [x]       |
 | [x]     | descentmk343mm          | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
 | [x]     | epix2pro42mm            | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
 | [x]     | fr165                   | instinctcrossoveramoled | 390x390 | —       | [x]  | —   | [x]       |
 | [x]     | fr165m                  | instinctcrossoveramoled | 390x390 | —       | [x]  | —   | [x]       |
+| [x]     | fr170                   | epix2pro42mm            | 390x390 | —       | [x]  | 6.0 | [x]       |
+| [x]     | fr170m                  | epix2pro42mm            | 390x390 | —       | [x]  | 6.0 | [x]       |
 | [x]     | fr57042mm               | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
+| [x]     | fr70                    | fr70                    | 390x390 | [ ]     | [x]  | 6.0 | [x]       |
 | [x]     | instinct3amoled45mm     | instinctcrossoveramoled | 390x390 | —       | [x]  | —   | [x]       |
-| [ ]     | instinctcrossoveramoled | —                       | 390x390 | —       | [x]  | —   | [x]       |
+| [ ]     | instinctcrossoveramoled | —                       | 390x390 | —       | [x]  | 6.0 | [x]       |
 | [x]     | marq2                   | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
 | [x]     | marq2aviator            | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
 | [x]     | venu3s                  | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
 | [x]     | venu441mm               | epix2pro42mm            | 390x390 | —       | [x]  | —   | [x]       |
 | [ ]     | vivoactive5             | —                       | 390x390 | —       | [x]  | 5.2 | [ ]       |
 | [ ]     | vivoactive6             | —                       | 390x390 | —       | [x]  | 6.0 | [ ]       |
+| [x]     | approachs7243mm         | venu2                   | 416x416 | [ ]     | [x]  | 6.0 | [x]       |
 | [x]     | d2airx10                | venu2                   | 416x416 | —       | [x]  | —   | [x]       |
 | [x]     | d2mach1                 | venu2                   | 416x416 | —       | [x]  | —   | [x]       |
 | [x]     | epix2                   | venu2                   | 416x416 | —       | [x]  | —   | [x]       |
@@ -125,17 +129,10 @@ Hardware specifications come from the bundled SDK 9.2.0 [Device Reference](~/App
 | [x]     | fenix9pro47mm           | fr965                   | 454x454 | [ ]     | [x]  | 6.0 | [x]       |
 | [x]     | fr57047mm               | fr965                   | 454x454 | —       | [x]  | —   | [x]       |
 | [x]     | fr970                   | fr965                   | 454x454 | —       | [x]  | 6.0 | [x]       |
+| [x]     | marq3                   | fr965                   | 454x454 | [ ]     | [x]  | 6.0 | [x]       |
 | [x]     | venu3                   | fr965                   | 454x454 | [ ]     | [x]  | —   | [x]       |
 | [x]     | venu445mm               | fr965                   | 454x454 | —       | [x]  | —   | [x]       |
 | [x]     | fenix9pro51mm           | fenix9pro51mm           | 466x466 | [ ]     | [x]  | 6.0 | [x]       |
-
----
-
-### Not present in this SDK reference
-
-| Enabled | Device ID       | Base Impl | Screen | Low mem | OLED | API | Barometer |
-| ------- | --------------- | --------- | ------ | ------- | ---- | --- | --------- |
-| [ ]     | approachs7247mm | —         | —      | —       | —    | —   | [x]       |
 
 ### Excluded because to old SDK
 

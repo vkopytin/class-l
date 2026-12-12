@@ -69,6 +69,9 @@ module Gfx {
 
     function createBufferedBitmap(options as { :width as Number, :height as Number })
         as Graphics.BufferedBitmap {
+        if (Graphics has :createBufferedBitmap) {
+            return Graphics.createBufferedBitmap(options).get();
+        }
         return new Graphics.BufferedBitmap(options);
     }
 
